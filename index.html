@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinkedIn Clone</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="header-left">
+
+            <a href="#" class="linkedin-logo">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text" id="searchInput" placeholder="Search posts">
+            </div>
+
+        </div>
+
+        <nav class="navbar">
+
+            <button class="nav-item active" data-nav="home">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+
+            <button class="nav-item" data-nav="network">
+                <i class="fa-solid fa-user-group"></i>
+                <span>My Network</span>
+            </button>
+
+            <button class="nav-item" data-nav="jobs">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Jobs</span>
+            </button>
+
+            <button class="nav-item" data-nav="messaging">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>Messaging</span>
+            </button>
+
+            <!-- Notifications -->
+            <div class="nav-dropdown-wrapper">
+
+                <button class="nav-item notification-button" id="notificationButton">
+                    <span class="nav-icon-wrapper">
+                        <i class="fa-solid fa-bell"></i>
+                        <small id="notificationBadge">3</small>
+                    </span>
+
+                    <span>Notifications</span>
+                </button>
+
+                <section class="dropdown-panel notification-dropdown hidden" id="notificationDropdown">
+
+                    <div class="dropdown-heading">
+
+                        <div>
+                            <h3>Notifications</h3>
+                            <p>Stay updated with your network</p>
+                        </div>
+
+                        <button id="markAllReadButton" class="text-button">
+                            Mark all as read
+                        </button>
+
+                    </div>
+
+                    <div class="notification-tabs">
+
+                        <button class="notification-tab active" data-filter="all">
+                            All
+                        </button>
+
+                        <button class="notification-tab" data-filter="unread">
+                            Unread
+                        </button>
+
+                    </div>
+
+                    <div class="notification-list" id="notificationList">
+
+                        <article class="notification-item unread" data-notification-id="1">
+
+                            <img src="https://i.pravatar.cc/100?img=5" alt="Priya Sharma">
+
+                            <div class="notification-content">
+                                <p>
+                                    <strong>Priya Sharma</strong> liked your
+                                    post about JavaScript learning.
+                                </p>
+
+                                <span>10 minutes ago</span>
+                            </div>
+
+                            <span class="unread-dot"></span>
+
+                        </article>
+
+                        <article class="notification-item unread" data-notification-id="2">
+
+                            <img src="https://i.pravatar.cc/100?img=14" alt="Rahul Kumar">
+
+                            <div class="notification-content">
+                                <p>
+                                    <strong>Rahul Kumar</strong> sent you a
+                                    connection request.
+                                </p>
+
+                                <span>1 hour ago</span>
+                            </div>
+
+                            <span class="unread-dot"></span>
+
+                        </article>
+
+                        <article class="notification-item unread" data-notification-id="3">
+
+                            <div class="notification-icon job">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+
+                            <div class="notification-content">
+                                <p>
+                                    New <strong>Java Developer</strong> jobs
+                                    were posted in Bengaluru.
+                                </p>
+
+                                <span>3 hours ago</span>
+                            </div>
+
+                            <span class="unread-dot"></span>
+
+                        </article>
+
+                        <article class="notification-item" data-notification-id="4">
+
+                            <img src="https://i.pravatar.cc/100?img=32" alt="Anjali Tech Solutions">
+
+                            <div class="notification-content">
+                                <p>
+                                    <strong>Anjali Tech Solutions</strong>
+                                    viewed your profile.
+                                </p>
+
+                                <span>Yesterday</span>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <p id="emptyNotificationMessage" class="empty-message hidden">
+                        No unread notifications.
+                    </p>
+
+                    <button class="view-all-button">
+                        View all notifications
+                    </button>
+
+                </section>
+
+            </div>
+
+            <!-- Me -->
+            <div class="nav-dropdown-wrapper">
+
+                <button class="nav-item me-button" id="meButton">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Arun Prasath">
+
+                    <span>
+                        Me
+                        <i class="fa-solid fa-caret-down"></i>
+                    </span>
+                </button>
+
+                <section class="dropdown-panel profile-dropdown hidden" id="profileDropdown">
+
+                    <div class="profile-dropdown-user">
+
+                        <img src="https://i.pravatar.cc/100?img=12" alt="Arun Prasath">
+
+                        <div>
+                            <h3>Arun Prasath</h3>
+
+                            <p>
+                                Java Full Stack Developer
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button class="view-profile-button" id="viewProfileButton">
+                        View Profile
+                    </button>
+
+                    <div class="dropdown-section">
+
+                        <h4>Account</h4>
+
+                        <button>
+                            <i class="fa-solid fa-gem"></i>
+                            Try Premium for free
+                        </button>
+
+                        <button>
+                            <i class="fa-solid fa-gear"></i>
+                            Settings & Privacy
+                        </button>
+
+                        <button>
+                            <i class="fa-solid fa-circle-question"></i>
+                            Help
+                        </button>
+
+                        <button>
+                            <i class="fa-solid fa-language"></i>
+                            Language
+                        </button>
+
+                    </div>
+
+                    <div class="dropdown-section">
+
+                        <h4>Manage</h4>
+
+                        <button>
+                            <i class="fa-solid fa-file-lines"></i>
+                            Posts & Activity
+                        </button>
+
+                        <button>
+                            <i class="fa-solid fa-briefcase"></i>
+                            Job Posting Account
+                        </button>
+
+                    </div>
+
+                    <button class="sign-out-button" id="signOutButton">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sign Out
+                    </button>
+
+                </section>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- Main Layout -->
+    <main class="main-container">
+
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+
+            <section class="profile-card">
+
+                <div class="profile-cover"></div>
+
+                <img class="profile-image" src="https://i.pravatar.cc/150?img=12" alt="Arun Prasath">
+
+                <div class="profile-info">
+
+                    <h2>Arun Prasath</h2>
+
+                    <p>
+                        Java Full Stack Developer |
+                        B.Sc Computer Science
+                    </p>
+
+                    <span>Bengaluru, Karnataka</span>
+
+                </div>
+
+                <div class="profile-stat">
+
+                    <div>
+                        <span>Profile viewers</span>
+                        <strong>128</strong>
+                    </div>
+
+                    <div>
+                        <span>Post impressions</span>
+                        <strong>542</strong>
+                    </div>
+
+                </div>
+
+                <div class="premium-box">
+
+                    <p>
+                        Strengthen your profile with Premium
+                    </p>
+
+                    <strong>
+                        <i class="fa-solid fa-square"></i>
+                        Try Premium for free
+                    </strong>
+
+                </div>
+
+                <div class="saved-items">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <span>Saved items</span>
+                </div>
+
+            </section>
+
+            <section class="shortcut-card">
+
+                <a href="#">Groups</a>
+                <a href="#">Events</a>
+                <a href="#">Followed Hashtags</a>
+
+                <button>Discover more</button>
+
+            </section>
+
+        </aside>
+
+        <!-- Feed -->
+        <section class="feed">
+
+            <!-- Start Post -->
+            <section class="start-post-card">
+
+                <div class="start-post-top">
+
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Arun Prasath">
+
+                    <button id="openPostModal">
+                        Start a post
+                    </button>
+
+                </div>
+
+                <div class="post-options">
+
+                    <button>
+                        <i class="fa-solid fa-image photo-icon"></i>
+                        <span>Photo</span>
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-video video-icon"></i>
+                        <span>Video</span>
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-calendar-days event-icon"></i>
+                        <span>Event</span>
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-newspaper article-icon"></i>
+                        <span>Write article</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <div class="sort-line">
+
+                <span></span>
+
+                <p>
+                    Sort by:
+                    <strong>Top</strong>
+                    <i class="fa-solid fa-caret-down"></i>
+                </p>
+
+            </div>
+
+            <div id="newPostsContainer"></div>
+
+            <!-- Post 1 -->
+            <article class="post-card searchable-post">
+
+                <div class="post-header">
+
+                    <img src="https://i.pravatar.cc/100?img=5" alt="Priya Sharma">
+
+                    <div class="post-user-info">
+
+                        <h3>Priya Sharma</h3>
+
+                        <p>
+                            Frontend Developer at TechNova
+                        </p>
+
+                        <span>
+                            2h •
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </span>
+
+                    </div>
+
+                    <button class="more-button">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+
+                </div>
+
+                <div class="post-content">
+
+                    <p class="post-text">
+
+                        Excited to share that I have completed my
+                        Advanced JavaScript certification!
+
+                        <span class="extra-text hidden">
+                            This journey helped me understand DOM
+                            manipulation, APIs, asynchronous JavaScript,
+                            closures and modern ES6 concepts. My next
+                            goal is to build real-world projects using
+                            JavaScript, React and Node.js.
+                        </span>
+
+                        <button class="show-more-button">
+                            ...see more
+                        </button>
+
+                    </p>
+
+                    <img class="post-image"
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80"
+                        alt="Coding workspace">
+
+                </div>
+
+                <div class="post-engagement">
+
+                    <div class="reaction-count">
+                        <span>👍</span>
+                        <span>💡</span>
+                        <span>❤️</span>
+
+                        <p>
+                            <span class="like-count">248</span>
+                            reactions
+                        </p>
+                    </div>
+
+                    <p>32 comments • 8 reposts</p>
+
+                </div>
+
+                <div class="reaction-bar">
+
+                    <button class="like-button">
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </button>
+
+                    <button class="comment-button">
+                        <i class="fa-regular fa-comment"></i>
+                        <span>Comment</span>
+                    </button>
+
+                    <button class="repost-button">
+                        <i class="fa-solid fa-retweet"></i>
+                        <span>Repost</span>
+                    </button>
+
+                    <button class="send-button">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send</span>
+                    </button>
+
+                </div>
+
+                <div class="comment-area hidden">
+
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
+
+                    <input type="text" placeholder="Add a comment...">
+
+                </div>
+
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post-card searchable-post">
+
+                <div class="post-header">
+
+                    <img src="https://i.pravatar.cc/100?img=14" alt="Rahul Kumar">
+
+                    <div class="post-user-info">
+
+                        <h3>Rahul Kumar</h3>
+
+                        <p>
+                            Software Engineer | Java Developer
+                        </p>
+
+                        <span>
+                            5h •
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </span>
+
+                    </div>
+
+                    <button class="more-button">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+
+                </div>
+
+                <div class="post-content">
+
+                    <p class="post-text">
+
+                        Success is not about learning everything in
+                        one day. It is about learning something every
+                        day.
+
+                        <span class="extra-text hidden">
+                            Small progress is still progress. Stay
+                            consistent, keep practising and never
+                            compare your beginning with another
+                            person's success.
+                        </span>
+
+                        <button class="show-more-button">
+                            ...see more
+                        </button>
+
+                    </p>
+
+                    <div class="quote-post">
+
+                        <i class="fa-solid fa-code"></i>
+
+                        <h2>Keep Learning. Keep Building.</h2>
+
+                        <p>
+                            Consistency turns beginners into
+                            professionals.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="post-engagement">
+
+                    <div class="reaction-count">
+                        <span>👍</span>
+                        <span>👏</span>
+
+                        <p>
+                            <span class="like-count">176</span>
+                            reactions
+                        </p>
+                    </div>
+
+                    <p>18 comments • 4 reposts</p>
+
+                </div>
+
+                <div class="reaction-bar">
+
+                    <button class="like-button">
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </button>
+
+                    <button class="comment-button">
+                        <i class="fa-regular fa-comment"></i>
+                        <span>Comment</span>
+                    </button>
+
+                    <button class="repost-button">
+                        <i class="fa-solid fa-retweet"></i>
+                        <span>Repost</span>
+                    </button>
+
+                    <button class="send-button">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send</span>
+                    </button>
+
+                </div>
+
+                <div class="comment-area hidden">
+
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
+
+                    <input type="text" placeholder="Add a comment...">
+
+                </div>
+
+            </article>
+
+            <!-- Post 3 -->
+            <article class="post-card searchable-post">
+
+                <div class="post-header">
+
+                    <img src="https://i.pravatar.cc/100?img=32" alt="Anjali Tech Solutions">
+
+                    <div class="post-user-info">
+
+                        <h3>Anjali Tech Solutions</h3>
+
+                        <p>56,420 followers</p>
+
+                        <span>
+                            1d •
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </span>
+
+                    </div>
+
+                    <button class="follow-button">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        <span>Follow</span>
+
+                    </button>
+
+                </div>
+
+                <div class="post-content">
+
+                    <p class="post-text">
+
+                        We are hiring fresh graduates for the role
+                        of Junior Software Developer.
+
+                        <span class="extra-text hidden">
+                            Required skills include Java, SQL,
+                            HTML, CSS and basic JavaScript.
+                            Candidates with strong problem-solving
+                            and communication skills can apply.
+                        </span>
+
+                        <button class="show-more-button">
+                            ...see more
+                        </button>
+
+                    </p>
+
+                    <div class="hiring-card">
+
+                        <div>
+                            <p>WE ARE</p>
+                            <h2>HIRING</h2>
+                            <h3>Junior Software Developers</h3>
+                        </div>
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="post-engagement">
+
+                    <div class="reaction-count">
+                        <span>👍</span>
+                        <span>🎉</span>
+                        <span>❤️</span>
+
+                        <p>
+                            <span class="like-count">390</span>
+                            reactions
+                        </p>
+                    </div>
+
+                    <p>64 comments • 21 reposts</p>
+
+                </div>
+
+                <div class="reaction-bar">
+
+                    <button class="like-button">
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </button>
+
+                    <button class="comment-button">
+                        <i class="fa-regular fa-comment"></i>
+                        <span>Comment</span>
+                    </button>
+
+                    <button class="repost-button">
+                        <i class="fa-solid fa-retweet"></i>
+                        <span>Repost</span>
+                    </button>
+
+                    <button class="send-button">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send</span>
+                    </button>
+
+                </div>
+
+                <div class="comment-area hidden">
+
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
+
+                    <input type="text" placeholder="Add a comment...">
+
+                </div>
+
+            </article>
+
+            <p id="noResults" class="no-results hidden">
+                No posts found.
+            </p>
+
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+
+            <section class="news-card">
+
+                <div class="news-heading">
+
+                    <h2>LinkedIn News</h2>
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                </div>
+
+                <p class="news-label">Top stories</p>
+
+                <ul class="news-list">
+
+                    <li>
+                        <h3>
+                            India's IT hiring gains momentum
+                        </h3>
+
+                        <p>2h ago • 4,586 readers</p>
+                    </li>
+
+                    <li>
+                        <h3>
+                            AI skills reshape the job market
+                        </h3>
+
+                        <p>4h ago • 3,921 readers</p>
+                    </li>
+
+                    <li>
+                        <h3>
+                            Freshers focus on full-stack skills
+                        </h3>
+
+                        <p>6h ago • 2,845 readers</p>
+                    </li>
+
+                    <li>
+                        <h3>
+                            Remote work continues to evolve
+                        </h3>
+
+                        <p>8h ago • 1,764 readers</p>
+                    </li>
+
+                    <li class="extra-news hidden">
+                        <h3>
+                            Startups increase campus recruitment
+                        </h3>
+
+                        <p>10h ago • 1,245 readers</p>
+                    </li>
+
+                    <li class="extra-news hidden">
+                        <h3>
+                            Java remains a popular backend skill
+                        </h3>
+
+                        <p>12h ago • 982 readers</p>
+                    </li>
+
+                </ul>
+
+                <button id="showNewsButton" class="show-news-button">
+                    Show more
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+            </section>
+
+            <section class="ad-card">
+
+                <div class="ad-heading">
+                    <span>Ad</span>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+
+                <p>
+                    Arun, unlock your full professional
+                    potential.
+                </p>
+
+                <div class="ad-images">
+
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
+
+                    <div class="company-logo">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </div>
+
+                </div>
+
+                <h3>
+                    Grow your network with LinkedIn Premium
+                </h3>
+
+                <button>Try for free</button>
+
+            </section>
+
+            <footer class="footer-links">
+
+                <a href="#">About</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy & Terms</a>
+                <a href="#">Ad Choices</a>
+                <a href="#">Advertising</a>
+
+                <p>
+                    <strong>LinkedIn</strong>
+                    Corporation © 2026
+                </p>
+
+            </footer>
+
+        </aside>
+
+    </main>
+
+    <!-- Post Modal -->
+    <div class="modal hidden" id="postModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Create a post</h2>
+
+                <button id="closePostModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div class="modal-user">
+
+                <img src="https://i.pravatar.cc/100?img=12" alt="Arun Prasath">
+
+                <div>
+
+                    <h3>Arun Prasath</h3>
+
+                    <button>
+                        <i class="fa-solid fa-earth-americas"></i>
+                        Anyone
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <textarea id="postText" placeholder="What do you want to talk about?"></textarea>
+
+            <div class="modal-tools">
+
+                <div>
+
+                    <button>
+                        <i class="fa-solid fa-face-smile"></i>
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-briefcase"></i>
+                    </button>
+
+                </div>
+
+                <button id="publishPostButton" disabled>
+                    Post
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal hidden" id="profileModal">
+
+        <div class="modal-content profile-modal-content">
+
+            <div class="modal-header">
+
+                <h2>Profile</h2>
+
+                <button id="closeProfileModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div class="profile-page-cover"></div>
+
+            <div class="profile-page-content">
+
+                <img src="https://i.pravatar.cc/150?img=12" alt="Arun Prasath">
+
+                <h2>Arun Prasath</h2>
+
+                <h3>
+                    Java Full Stack Developer
+                </h3>
+
+                <p>
+                    B.Sc Computer Science graduate learning Java,
+                    SQL, HTML, CSS and JavaScript.
+                </p>
+
+                <span>
+                    Bengaluru, Karnataka, India
+                </span>
+
+                <button id="editProfileButton">
+                    <i class="fa-solid fa-pen"></i>
+                    Edit Profile
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
